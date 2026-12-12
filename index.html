@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Dodge — Mini App</title>
+  <!-- Официальный скрипт Telegram Mini App -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- SDK Adsgram для рекламы за вознаграждение -->
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud">
+    <div class="stat">
+      <span class="label">Счёт</span>
+      <span id="score">0</span>
+    </div>
+    <div class="stat">
+      <span class="label">Рекорд</span>
+      <span id="best">0</span>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <!-- Стартовый экран -->
+  <div id="start-overlay" class="overlay">
+    <div class="card">
+      <h1>NEON DODGE</h1>
+      <p>Води пальцем по экрану, уворачивайся от красных блоков и собирай золотые сферы (+5).</p>
+      <button id="btn-start" class="btn primary">Играть</button>
+    </div>
+  </div>
+
+  <!-- Экран проигрыша -->
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="card">
+      <h2>Игра окончена</h2>
+      <div class="result-row">
+        <div>Счёт: <strong id="final-score">0</strong></div>
+        <div>Рекорд: <strong id="final-best">0</strong></div>
+      </div>
+
+      <!-- Кнопка рекламы (показывается 1 раз за игру) -->
+      <button id="btn-revive" class="btn reward">🎬 Продолжить за рекламу</button>
+      <button id="btn-restart" class="btn primary">Играть снова</button>
+      <button id="btn-share" class="btn secondary">Поделиться рекордом</button>
+      <p id="ad-status" class="status-text"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
